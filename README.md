@@ -1,9 +1,9 @@
-# Living Boston
+# Living Mississauga
 
-**A miniature Boston that runs on the real city's data.** Trains, buses, ships and planes move where they really are.
+**A miniature Mississauga that runs on the real city's data.** Trains, buses, ships and planes move where they really are.
 The harbor rises with the tide gauge. Dusk falls when the sun sets over the city.
 
-**See it live: [boston.pja.fyi](https://boston.pja.fyi)**
+**This project is for the city of Mississauga.**
 
 By [Philip Anderson](https://pja.fyi). Part of [Living World](https://world.pja.fyi), a globe of places other people have built.
 
@@ -11,8 +11,8 @@ By [Philip Anderson](https://pja.fyi). Part of [Living World](https://world.pja.
 
 ![Downtown Boston, the harbor and Logan at golden hour](docs/media/skyline.jpg)
 
-It began as a question: what would a city look like if its open data were not a dashboard but a place? Boston publishes its buildings in
-3D, its trains by the second, its potholes, permits and tides. Living Boston puts them in one scene you can look at for an hour. It is
+It began as a question: what would a city look like if its open data were not a dashboard but a place? This project is for the city of Mississauga: its buildings,
+its trains, its potholes, permits and tides. Living Mississauga puts them in one scene you can look at for an hour. It is
 an independent experiment built with AI-assisted development.
 
 | | |
@@ -39,7 +39,7 @@ an independent experiment built with AI-assisted development.
   while the rangers' narration plays, with each stop's story and picture beside it.
 - **Ride along.** Pick any bus, train, ferry or plane and ride behind it as it turns; the ground opens when a train goes into a tunnel.
 - **The city in a year.** One slider from 1800 to what is to come. Buildings appear in the year they were built, the atlas of the time
-  lies under them, and one step past today shows what is approved. Press play to watch Boston fill in.
+  lies under them, and one step past today shows what is approved. Press play to watch Mississauga fill in.
 - **The ground in the past.** Lay a historic atlas or an air photograph under today's buildings: 133 atlases from 1798 to 1938 and
   seven sets of air photographs from the 1990s to 2025, chosen in the time panel for the place in view.
 - **The city to come.** Switch on the 344 buildings that are approved or rising, from the City's own 3D models: approved in blue, under
@@ -57,7 +57,7 @@ Every item shows its source, its age, and whether it is *observed, estimated, sc
 Needs Node 22.12 or newer. Node 20.19 and later 20 releases also work.
 
 ```sh
-git clone https://github.com/RealMithrandir/living-boston && cd living-boston
+git clone https://github.com/MajuSadagopan/living-mississauga && cd living-mississauga
 npm install
 sh tools/get-city.sh     # about 200 MB of baked city, checksum verified
 npm run build
@@ -66,7 +66,7 @@ npm start                # http://localhost:8787
 
 No keys are needed. `npm run dev` gives hot reload on port 5173.
 
-**Rebuild the city yourself** instead of downloading it: `npm run bake`. For Boston it fetches OpenStreetMap, Overture, the City's 3D
+**Rebuild the city yourself** instead of downloading it: `npm run bake`. For this city it fetches OpenStreetMap, Overture, the City's 3D
 scene layer and USGS LiDAR (about 3 GB), and takes about 15 minutes and 10 GB of memory. Needs [uv](https://docs.astral.sh/uv/).
 
 **Deploy it** on a small server with Docker and Cloudflare: [docs/DEPLOY.md](docs/DEPLOY.md). Measured: 400 live viewers use under 7% of one
@@ -142,8 +142,8 @@ Two things I ask:
   [world.pja.fyi](https://world.pja.fyi). You can show your own name and link there.
 
 Write your own words too. Your city's title, description and link preview come from `cities/<id>/city.json`, with your name (`by`)
-and an email signup if you want one (`newsletter`). Boston's description and numbers are Boston's: the counts in this README are
-checked against Boston's registry and will not be right for another place.
+and an email signup if you want one (`newsletter`). This README is for Mississauga: the counts here are checked against the current
+city registry and will not be right for another place.
 
 ## Using it
 
