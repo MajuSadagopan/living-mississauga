@@ -5,27 +5,22 @@ next" is that first city. The later sections are the upstream Boston example's r
 
 ## Highest value next
 
-The direction is a first living city of Kitchener, Waterloo, and Cambridge, built from worldwide open data and the local
-feeds that have been checked. Do not invent feeds that were not verified.
+`cities/kitchener-waterloo/` is the first living city of Kitchener, Waterloo, and Cambridge. The worldwide bake, Grand
+River Transit, ION, GO lines, and the Kitchener city-page weather observation are in place. Do not invent feeds that
+were not verified.
 
-1. Add a city folder with `npm run new-city`, using centre 43.4255, −80.4425 and a half-width near 20 km. Then set the
-   bounds to south 43.32, west −80.64, north 43.54, east −80.24. Set `units` to `metric`, `tz` to `America/Toronto`,
-   replace Pearson with CYKF, and set `geoidM` to −35.9. Confirm `bake.json` names the Ontario extract.
-2. Set `CITY` to that folder, bake with the worldwide recipe, and run the app. Confirm streets, the Grand River, the
-   airport, aircraft, and Open-Meteo weather before writing adapters.
-3. Add GRT buses and ION as two `transit` entries, with registry records, and put both static zips in `bake.json`. Use
-   `https://webapps.regionofwaterloo.ca/api/grt-routes/api/vehiclepositions/1` with
-   `https://webapps.regionofwaterloo.ca/api/grt-routes/api/staticfeeds/1`, and the same pair ending in `/2` for ION.
-   Probe with `npm run probe -- '^transit-'`. Do not use the unsuffixed vehicle-positions URL.
-4. Bake the GO static zip so the Kitchener line and the GO bus corridors exist. Add live GO vehicles only after a
-   Metrolinx key, in a city adapter that keeps the key out of `city.json` and that can download the 38 MB zip.
-5. Replace the weather model with the Kitchener city-page observation or the latest CYKF SWOB, and add a weather-alerts
-   adapter once a live alert for `onrm71` is shown to come back from the alerts API.
-6. Only after the three cities are recognisable: widen bounds to the townships if wanted, retry the Neuron GBFS feed, and
-   consider a custom building bake if the worldwide heights are not good enough.
+Still open:
 
-Safe to leave undone for a first city: building records, the year slider, historic maps, tours, Neuron GBFS until the
-feed responds, live GO vehicles until a Metrolinx key exists, and a custom building or LiDAR bake.
+1. Add live GO vehicles only after a Metrolinx key exists, in a city adapter that keeps the key out of `city.json` and
+   that can download the 38 MB zip.
+2. Add a weather-alerts adapter once a live alert for `onrm71` is shown to come back from the alerts API. The last check
+   returned zero features.
+3. Widen bounds to the townships if wanted, retry the Neuron GBFS feed, and consider a custom building bake if the
+   worldwide heights are not good enough.
+
+Safe to leave undone: building records, the year slider, historic maps, tours, Neuron GBFS until the feed responds,
+live GO vehicles until a Metrolinx key exists, weather alerts until a live alert returns, Canadian radar, trip-update
+drawing, GRT service alerts, and a custom building or LiDAR bake.
 
 ## Boston example
 

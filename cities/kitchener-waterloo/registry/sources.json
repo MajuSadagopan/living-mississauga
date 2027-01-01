@@ -1,0 +1,98 @@
+[
+  {
+    "id": "transit-grt",
+    "name": "Grand River Transit buses",
+    "provider": "Grand River Transit, Regional Municipality of Waterloo",
+    "category": "transit",
+    "docs": "https://webapps.regionofwaterloo.ca/api/grt-routes/",
+    "endpoint": "https://webapps.regionofwaterloo.ca/api/grt-routes/api/vehiclepositions/1",
+    "dataType": "GTFS-realtime vehicle positions",
+    "coverage": "Kitchener, Waterloo, Cambridge, and the rest of the GRT bus network",
+    "auth": "none",
+    "pricing": "free",
+    "rateLimit": "not published; polled every 15 s",
+    "updateFrequency": "seconds",
+    "observedLatency": null,
+    "license": "Region of Waterloo Open Data Licence. Use is allowed, including commercial use. Do not present the data as endorsed by the Region. Optional credit: \"Contains information provided by the Regional Municipality of Waterloo under licence.\"",
+    "class": "live",
+    "status": "integrated",
+    "tested": {
+      "at": "2027-01-01",
+      "result": "HTTP 200. Probe decoded 60 buses. Static zip HTTP 200, 2,157,817 bytes."
+    },
+    "limitations": "The unsuffixed vehiclepositions URL is not used; it was stale when last checked. Trip updates and service alerts are not drawn by this poller.",
+    "adapter": "server/src/adapters/transit/gtfs-rt.ts"
+  },
+  {
+    "id": "transit-ion",
+    "name": "ION light rail",
+    "provider": "Grand River Transit, Regional Municipality of Waterloo",
+    "category": "transit",
+    "docs": "https://webapps.regionofwaterloo.ca/api/grt-routes/",
+    "endpoint": "https://webapps.regionofwaterloo.ca/api/grt-routes/api/vehiclepositions/2",
+    "dataType": "GTFS-realtime vehicle positions",
+    "coverage": "ION light rail between Kitchener and Waterloo",
+    "auth": "none",
+    "pricing": "free",
+    "rateLimit": "not published; polled every 15 s",
+    "updateFrequency": "seconds",
+    "observedLatency": null,
+    "license": "Region of Waterloo Open Data Licence. Use is allowed, including commercial use. Do not present the data as endorsed by the Region. Optional credit: \"Contains information provided by the Regional Municipality of Waterloo under licence.\"",
+    "class": "live",
+    "status": "integrated",
+    "tested": {
+      "at": "2027-01-01",
+      "result": "HTTP 200. Probe decoded 7 light-rail vehicles on route 301. Static zip HTTP 200, 87,117 bytes. Route type 0, route id and short name 301."
+    },
+    "limitations": "The unsuffixed vehiclepositions URL is not used. Trip updates and service alerts are not drawn by this poller.",
+    "adapter": "server/src/adapters/transit/gtfs-rt.ts"
+  },
+  {
+    "id": "go-gtfs",
+    "name": "GO Transit static GTFS",
+    "provider": "Metrolinx",
+    "category": "transit",
+    "docs": "https://www.gotransit.com/en/partner-with-us/software-developers",
+    "endpoint": "https://assets.metrolinx.com/raw/upload/Documents/Metrolinx/Open%20Data/GO-GTFS.zip",
+    "dataType": "GTFS zip, routes and shapes",
+    "coverage": "GO rail and bus, including the Kitchener line and GO bus corridors in this region",
+    "auth": "none",
+    "pricing": "free",
+    "rateLimit": "not published; fetched at bake time",
+    "updateFrequency": "as published",
+    "observedLatency": null,
+    "license": "Metrolinx Access and Use Agreement. Required legend: \"Data used in this product or service is provided with the permission of Metrolinx.\" Metrolinx trademarks are not licensed.",
+    "class": "static",
+    "status": "baked",
+    "tested": {
+      "at": "2027-01-01",
+      "result": "HTTP 200, application/zip, 37,756,254 bytes, last modified 22 Dec 2026."
+    },
+    "limitations": "Live GO vehicles need a Metrolinx access key and a city adapter. The zip is over the 30 MB adapter download cap. UP Express is not included. Live vehicles are not on the map until a key exists.",
+    "adapter": "cities/kitchener-waterloo/bake/go_lines.py"
+  },
+  {
+    "id": "weather-now",
+    "name": "Current weather at Kitchener (Waterloo)",
+    "provider": "Environment and Climate Change Canada",
+    "category": "weather",
+    "docs": "https://api.weather.gc.ca/?lang=en",
+    "endpoint": "https://api.weather.gc.ca/collections/citypageweather-realtime/items/on-82?f=json",
+    "dataType": "JSON city-page observation",
+    "coverage": "Kitchener - Cambridge - Region of Waterloo; station YKF, Region of Waterloo International Airport",
+    "auth": "none",
+    "pricing": "free",
+    "rateLimit": "MSC usage policy asks for modest request rates; polled every 10 min",
+    "updateFrequency": "about hourly, as published",
+    "observedLatency": null,
+    "license": "Environment and Climate Change Canada Data Services End-use Licence, version 2.1.1 (August 2026), read at https://raw.githubusercontent.com/ECCC-MSC/open-data/master/docs/licence/readme_en.md. Attribution: \"Data Source: Environment and Climate Change Canada\". Open-Meteo gaps: CC BY 4.0, non-commercial free tier.",
+    "class": "live",
+    "status": "integrated",
+    "tested": {
+      "at": "2027-01-01",
+      "result": "HTTP 200. Probe returned Light Rain, 1.4 C, wind 3.6 m/s from 190°, humidity 89%, pressure 1017 hPa, basis observed."
+    },
+    "limitations": "The city page does not publish cloud cover, precipitation rate, visibility, or snow depth; those fields are filled from Open-Meteo when that request succeeds. The older ECCC licence URL https://eccc-msc.github.io/open-data/licence/readme_en/ still returns HTTP 404.",
+    "adapter": "cities/kitchener-waterloo/adapters/env/weather.ts"
+  }
+]

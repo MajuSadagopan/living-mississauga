@@ -2,7 +2,7 @@
 
 **This project is for the Kitchener-Waterloo area: Kitchener, Waterloo, and Cambridge.**
 
-A living city for that region is not in this tree yet. There is no `cities/kitchener/` folder, and no baked map of the three cities. With `CITY` unset, the engine still runs the Boston example in `cities/boston/`.
+The city folder is `cities/kitchener-waterloo/`. It covers Kitchener, Waterloo, and Cambridge. With `CITY` unset, the engine still runs the Boston example in `cities/boston/`.
 
 This repository is a fork of [Living Boston](https://github.com/RealMithrandir/living-boston), by [Philip Anderson](https://pja.fyi), part of [Living World](https://world.pja.fyi).
 
@@ -21,12 +21,13 @@ It began as a question: what would a city look like if its open data were not a 
 | ![An 1890 atlas of Back Bay under today's buildings](docs/media/past.jpg) | ![Trinity Church with its public record](docs/media/record.jpg) |
 | ![Back Bay in 1880, on the atlas of 1874](docs/media/year.jpg) | ![The Freedom Trail at Boston Common, with the rangers' narration](docs/media/tour.jpg) |
 
-## What a first Kitchener-Waterloo city can show
+## What this Kitchener-Waterloo city shows
 
-These are the pieces that already work for any new city, plus the local feeds that were checked for this region. None of this is on the map until a city folder exists and the map is baked.
+These are the pieces baked and wired for `cities/kitchener-waterloo/`. Tiles are not stored in git; bake them before the first run.
 
 - **A first map from worldwide data.** Streets, buildings, trees, lamps, terrain, and the Grand River as inland water, from OpenStreetMap, Overture, and Terrarium elevation. Building heights missing from OpenStreetMap and Overture are estimated, so some towers come out short. There is no harbour; Grand River water is inland water from that bake.
-- **Worldwide live feeds.** Aircraft, ships in the city bounds (there is no harbour, so expect little), Open-Meteo weather at the centre, sky, earthquakes, and iNaturalist. eBird stays dormant without `EBIRD_API_KEY`.
+- **Worldwide live feeds.** Aircraft, ships in the city bounds (there is no harbour, so expect little), sky, earthquakes, and iNaturalist. eBird stays dormant without `EBIRD_API_KEY`.
+- **Weather.** The current observation is Environment Canada's Kitchener city page, observed at Region of Waterloo International Airport. Cloud, precipitation, visibility and snow depth come from Open-Meteo when that request succeeds. Weather alerts are not drawn: the alerts API returned no features when checked.
 - **Grand River Transit and ION.** Keyless GTFS-realtime vehicle positions and static GTFS, with no adapter code:
   - Bus positions: `https://webapps.regionofwaterloo.ca/api/grt-routes/api/vehiclepositions/1` with static zip `https://webapps.regionofwaterloo.ca/api/grt-routes/api/staticfeeds/1`
   - ION positions: `https://webapps.regionofwaterloo.ca/api/grt-routes/api/vehiclepositions/2` with static zip `https://webapps.regionofwaterloo.ca/api/grt-routes/api/staticfeeds/2`
@@ -36,7 +37,7 @@ These are the pieces that already work for any new city, plus the local feeds th
 
 Safe to leave undone for a first city: building records, the year slider, historic maps, tours, Neuron shared bikes until that feed responds, live GO vehicles until a Metrolinx key exists, and a custom building or LiDAR bake. Canadian radar was not verified; the radar layer can stay empty. The US National Weather Service station Boston uses does not cover this region.
 
-Using Grand River Transit data means accepting the Region of Waterloo Open Data Licence. GO GTFS is under the Metrolinx Access and Use Agreement, with the legend “Data used in this product or service is provided with the permission of Metrolinx.” OpenStreetMap attribution has to stay visible. Read Environment Canada terms from a page that currently resolves before publishing a weather layer beyond Open-Meteo.
+Using Grand River Transit data means accepting the Region of Waterloo Open Data Licence. GO GTFS is under the Metrolinx Access and Use Agreement, with the legend “Data used in this product or service is provided with the permission of Metrolinx.” OpenStreetMap attribution has to stay visible. Environment Canada terms were read at `https://raw.githubusercontent.com/ECCC-MSC/open-data/master/docs/licence/readme_en.md` (Data Services End-use Licence 2.1.1). Credit: “Data Source: Environment and Climate Change Canada”.
 
 ## What the Boston example still does
 
@@ -56,7 +57,15 @@ npm start                # http://localhost:8787
 
 No keys are needed. `npm run dev` gives hot reload on port 5173.
 
-Until a Kitchener-Waterloo folder exists, those commands run the Boston example. `tools/get-city.sh` fetches Boston's tiles. A Kitchener-Waterloo map has to be baked after the city folder is added; see [docs/NEW_CITY.md](docs/NEW_CITY.md). The worldwide bake needs [uv](https://docs.astral.sh/uv/).
+With `CITY` unset, those commands run the Boston example. `tools/get-city.sh` fetches Boston's tiles. For this city:
+
+```sh
+echo "CITY=kitchener-waterloo" >> .env
+npm run bake
+npm run dev          # http://localhost:5173
+```
+
+The worldwide bake needs [uv](https://docs.astral.sh/uv/). See [docs/NEW_CITY.md](docs/NEW_CITY.md). Geofabrik's Ontario extract failed TLS on the machine that first baked this city, so `bake.json` uses the Ontario extract at `https://download.openstreetmap.fr/extracts/north-america/canada/ontario-latest.osm.pbf`.
 
 **Deploy it** on a small server with Docker and Cloudflare: [docs/DEPLOY.md](docs/DEPLOY.md). The figures there were measured on the Boston example.
 
@@ -73,7 +82,7 @@ Three.js with hand-written shaders, one Node process, SQLite, server-sent events
 
 ## Data
 
-This project has no Kitchener-Waterloo city registry yet. The Boston example's investigated sources are in [cities/boston/DATA_SOURCES.md](cities/boston/DATA_SOURCES.md). Licenses and attribution for that example, and the terms already checked for Grand River Transit and GO Transit, are in [DATA_LICENSES.md](DATA_LICENSES.md).
+The Kitchener-Waterloo registry is in `cities/kitchener-waterloo/registry/`. The generated list is [cities/kitchener-waterloo/DATA_SOURCES.md](cities/kitchener-waterloo/DATA_SOURCES.md). The Boston example's investigated sources are in [cities/boston/DATA_SOURCES.md](cities/boston/DATA_SOURCES.md). Licenses and attribution are in [DATA_LICENSES.md](DATA_LICENSES.md).
 
 The default aircraft feed is for personal, non-commercial use. A public deployment needs permission or `AIRCRAFT_PROVIDER=adsb.lol`.
 
@@ -130,14 +139,14 @@ Click a building for its record, and a vehicle to follow it or ride along. Tours
 
 ## Known limits
 
-- A Kitchener-Waterloo city folder is not in this tree yet. Until `CITY` names that folder, the app is the Boston example.
+- Until `CITY` names `kitchener-waterloo`, the app is the Boston example.
 - An alpha. Tuned on a desktop GPU and tried in Chrome on Linux and Windows and on a phone. Safari, Firefox and integrated graphics
   get lighter settings but little real testing. Settings shows which GPU and quality tier are in use. On a laptop with two GPUs, make sure the browser uses the fast one.
 - Street cars, lit windows and some lamps are simulated.
 - The worldwide bake estimates building heights that OpenStreetMap and Overture do not record.
-- Weather alerts, tide predictions, and river gauges are still inside Boston's folder, written for the United States.
+- This city does not draw weather alerts, tide predictions, river gauges, live GO vehicles, building records, a year slider, historic maps, or tours.
 - Ships are heard by volunteer receivers on shore. This region has no harbour.
-- Default units are US. Canada needs `"units": "metric"`.
+- This city uses `"units": "metric"`. The engine default is US units.
 
 More on the engine in [ROADMAP.md](ROADMAP.md).
 

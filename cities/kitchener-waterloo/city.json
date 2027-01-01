@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "id": "kitchener-waterloo",
+  "name": "Kitchener-Waterloo",
+  "title": "Living Kitchener-Waterloo",
+  "region": "Kitchener, Waterloo, and Cambridge",
+  "description": "A miniature of Kitchener, Waterloo, and Cambridge that runs on the region's open data.",
+  "tz": "America/Toronto",
+  "units": "metric",
+  "center": { "lat": 43.4255, "lon": -80.4425 },
+  "bounds": { "south": 43.32, "west": -80.64, "north": 43.54, "east": -80.24 },
+  "air": { "lat": 43.46, "lon": -80.38, "nm": 40 },
+  "airport": {
+    "icao": "CYKF",
+    "iata": "YKF",
+    "name": "Region of Waterloo International Airport",
+    "lat": 43.4608,
+    "lon": -80.3786,
+    "groundM": 321,
+    "geoidM": -35.9,
+    "runways": [
+      ["08", 43.45797, -80.389732, "26", 43.46604, -80.365756],
+      ["14", 43.462502, -80.391602, "32", 43.455502, -80.379501]
+    ]
+  },
+  "transit": [
+    { "id": "grt", "name": "Grand River Transit",
+      "vehicles": "https://webapps.regionofwaterloo.ca/api/grt-routes/api/vehiclepositions/1",
+      "gtfs": "https://webapps.regionofwaterloo.ca/api/grt-routes/api/staticfeeds/1" },
+    { "id": "ion", "name": "ION",
+      "vehicles": "https://webapps.regionofwaterloo.ca/api/grt-routes/api/vehiclepositions/2",
+      "gtfs": "https://webapps.regionofwaterloo.ca/api/grt-routes/api/staticfeeds/2" }
+  ],
+  "view": {
+    "open": { "x": 0, "z": 600, "dist": 7200, "az": 20, "tilt": 32 },
+    "openPhone": { "x": 0, "z": 600, "dist": 9000, "az": 20, "tilt": 34 }
+  },
+  "places": [
+    ["Centre", { "x": 0, "z": 0, "dist": 4500, "az": 20, "tilt": 36 }],
+    ["Kitchener", { "x": -4073, "z": -2866, "dist": 3200, "az": 20, "tilt": 36 }],
+    ["Waterloo", { "x": -6462, "z": -4422, "dist": 3200, "az": 20, "tilt": 36 }],
+    ["Cambridge", { "x": 10543, "z": 7266, "dist": 3800, "az": 20, "tilt": 36 }],
+    ["Region of Waterloo International Airport", { "x": 5174, "z": -3922, "dist": 4500, "az": 300, "tilt": 34 }],
+    ["Whole city", { "x": 0, "z": 0, "dist": 28000, "az": 0, "tilt": 50 }]
+  ],
+  "text": {
+    "searchHint": "Try “Kitchener”, “ION”, “YKF” or “Grand River”.",
+    "layers": { "rail": "ION light rail", "commuter": "GO Transit" },
+    "buildingRest": "Footprint: OpenStreetMap and Overture. Height: recorded where known, otherwise estimated from the kind of building.",
+    "form": "City form is from open map and elevation data; colors, windows and trees are stylized.",
+    "credits": [
+      "Map: © ", ["OpenStreetMap contributors", "https://www.openstreetmap.org/copyright"],
+      " and Overture Maps Foundation. Terrain: Terrain Tiles. Aircraft: ",
+      ["adsb.fi", "https://adsb.fi/"], " and ", ["adsb.lol", "https://adsb.lol/"],
+      ". Weather: Data Source: Environment and Climate Change Canada; ", ["Open-Meteo", "https://open-meteo.com/"], " (CC BY 4.0) for cloud, precipitation, visibility and snow depth. Transit: Contains information provided by the Regional Municipality of Waterloo under licence. Data used in this product or service is provided with the permission of Metrolinx. "
+    ],
+    "standing": "An independent experiment. Not affiliated with or endorsed by the Regional Municipality of Waterloo, Grand River Transit, Metrolinx, GO Transit, or any data provider. Not for navigation, safety or travel decisions."
+  },
+  "repo": "https://github.com/MajuSadagopan/living-mississauga"
+}

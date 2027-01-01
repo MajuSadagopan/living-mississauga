@@ -1,7 +1,7 @@
 # Contributing
 
-This project is for the Kitchener-Waterloo area: Kitchener, Waterloo, and Cambridge. A city folder for that region is not
-in this tree yet. The engine names no place. `cities/boston/` is the upstream Living Boston example, and `cities/seattle/`
+This project is for the Kitchener-Waterloo area: Kitchener, Waterloo, and Cambridge. The city folder is
+`cities/kitchener-waterloo/`. The engine names no place. `cities/boston/` is the upstream Living Boston example, and `cities/seattle/`
 is the small example. Please keep the credit "Built on Living Boston" and "Part of Living World". Other cities live in
 their makers' forks and are listed on [Living World](https://world.pja.fyi).
 
@@ -17,8 +17,7 @@ their makers' forks and are listed on [Living World](https://world.pja.fyi).
 | A question, or progress to show | [Discussions](https://github.com/RealMithrandir/living-boston/discussions). |
 | A bug, or something you had to edit in the engine to make your city work | [An issue](https://github.com/RealMithrandir/living-boston/issues/new/choose). |
 
-This repository still holds the Boston example and one small example, Seattle. A Kitchener-Waterloo folder, when it is
-added, belongs in this fork. Other city folders are not merged here, so each city stays with the person who runs it.
+This repository holds the Boston example, the small Seattle example, and `cities/kitchener-waterloo/`. Other city folders are not merged here, so each city stays with the person who runs it.
 
 ## A pull request
 
