@@ -1,14 +1,14 @@
 # Data licenses and attribution
 
-This project is for the Kitchener-Waterloo area: Kitchener, Waterloo, and Cambridge. A city folder for that region is not
-in this tree yet, so the baked-city and live-feed sections below still describe the Boston example. Those Boston terms
+This project is for the Kitchener-Waterloo area: Kitchener, Waterloo, and Cambridge. The city folder is
+`cities/kitchener-waterloo/`. The baked-city and live-feed sections below still describe the Boston example. Those Boston terms
 are not Kitchener-Waterloo's.
 
 The MIT license covers the code in this repository. It does not cover data. Every source keeps its own terms.
 
 ## Kitchener-Waterloo, checked so far
 
-These terms were read for the feeds this project would use. They are not yet attached to a city registry here.
+These terms were read for the feeds this city uses. The registry is `cities/kitchener-waterloo/registry/sources.json`.
 
 - OpenStreetMap and Overture: the worldwide bake's tiles include both, so the tile package is offered under the
   [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Keep © OpenStreetMap contributors and
@@ -21,13 +21,14 @@ These terms were read for the feeds this project would use. They are not yet att
 - GO Transit static GTFS: [Access and Use Agreement](https://www.gotransit.com/en/partner-with-us/software-developers).
   Required legend: "Data used in this product or service is provided with the permission of Metrolinx." Metrolinx
   trademarks are not licensed. Live GO vehicles need a free Metrolinx access key.
-- Open-Meteo: CC BY 4.0; the free tier is non-commercial. This is the engine default weather feed.
+- Open-Meteo: CC BY 4.0; the free tier is non-commercial. This city uses it for cloud, precipitation, visibility and snow depth when the city page does not publish them.
 - adsb.fi aircraft: personal, non-commercial use, with citation and link. `AIRCRAFT_PROVIDER=adsb.lol` switches to ODbL data.
-- Environment Canada: the Open Government Licence – Canada was opened at
+- Environment Canada city-page weather: the Open Government Licence – Canada was opened at
   [https://open.canada.ca/en/open-government-licence-canada](https://open.canada.ca/en/open-government-licence-canada).
-  Environment Canada's own licence page named by `https://dd.weather.gc.ca/doc/LICENCE_GENERAL.txt` returned HTTP 404 at
-  `https://eccc-msc.github.io/open-data/licence/readme_en/`. Read the ECCC terms from a page that currently resolves
-  before publishing a weather layer.
+  Environment Canada's Data Services End-use Licence, version 2.1.1 (August 2026), was read at
+  `https://raw.githubusercontent.com/ECCC-MSC/open-data/master/docs/licence/readme_en.md`. Attribution:
+  "Data Source: Environment and Climate Change Canada". The older page
+  `https://eccc-msc.github.io/open-data/licence/readme_en/` still returned HTTP 404.
 
 The Neuron GBFS feed linked from the GRT open-data page did not return usable data when checked, so its terms are not
 listed here.

@@ -1,0 +1,8 @@
+{
+  "osm": "https://download.openstreetmap.fr/extracts/north-america/canada/ontario-latest.osm.pbf",
+  "gtfs": [
+    "https://webapps.regionofwaterloo.ca/api/grt-routes/api/staticfeeds/1",
+    "https://webapps.regionofwaterloo.ca/api/grt-routes/api/staticfeeds/2",
+    "https://assets.metrolinx.com/raw/upload/Documents/Metrolinx/Open%20Data/GO-GTFS.zip"
+  ]
+}
