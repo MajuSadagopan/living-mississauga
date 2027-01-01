@@ -1,19 +1,18 @@
-# Living Mississauga
+# Living Kitchener-Waterloo
 
-**A miniature Mississauga that runs on the real city's data.** Trains, buses, ships and planes move where they really are.
-The harbor rises with the tide gauge. Dusk falls when the sun sets over the city.
+**This project is for the Kitchener-Waterloo area: Kitchener, Waterloo, and Cambridge.**
 
-**This project is for the city of Mississauga.**
+A living city for that region is not in this tree yet. There is no `cities/kitchener/` folder, and no baked map of the three cities. With `CITY` unset, the engine still runs the Boston example in `cities/boston/`.
 
-By [Philip Anderson](https://pja.fyi). Part of [Living World](https://world.pja.fyi), a globe of places other people have built.
+This repository is a fork of [Living Boston](https://github.com/RealMithrandir/living-boston), by [Philip Anderson](https://pja.fyi), part of [Living World](https://world.pja.fyi).
 
-**Build your own city:** [Start a city](docs/NEW_CITY.md). One command makes its folder and another builds its map from worldwide open data.
+**Build a city:** [Start a city](docs/NEW_CITY.md). One command makes its folder and another builds its map from worldwide open data.
 
 ![Downtown Boston, the harbor and Logan at golden hour](docs/media/skyline.jpg)
 
-It began as a question: what would a city look like if its open data were not a dashboard but a place? This project is for the city of Mississauga: its buildings,
-its trains, its potholes, permits and tides. Living Mississauga puts them in one scene you can look at for an hour. It is
-an independent experiment built with AI-assisted development.
+The pictures on this page are of the upstream Boston scene.
+
+It began as a question: what would a city look like if its open data were not a dashboard but a place? This project asks that of Kitchener, Waterloo, and Cambridge. It is an independent experiment built with AI-assisted development.
 
 | | |
 |---|---|
@@ -22,35 +21,26 @@ an independent experiment built with AI-assisted development.
 | ![An 1890 atlas of Back Bay under today's buildings](docs/media/past.jpg) | ![Trinity Church with its public record](docs/media/record.jpg) |
 | ![Back Bay in 1880, on the atlas of 1874](docs/media/year.jpg) | ![The Freedom Trail at Boston Common, with the rangers' narration](docs/media/tour.jpg) |
 
-## What it does
+## What a first Kitchener-Waterloo city can show
 
-- **A real city.** 116,000 buildings and bridges from Boston's official 3D model, 640,000 more across the metro, raised with LiDAR.
-  Two million trees stand where LiDAR saw canopy. Terrain, coast, streets and 74,000 street lamps are in their places.
-- **Real motion.** 700 to 900 MBTA vehicles, aircraft, ships, ferries and shuttles on a weekday, snapped to their tracks and routes
-  and moved smoothly. Follow any of them. Go underground and watch the subway.
-- **Real conditions.** Sun, moon, cloud, rain, snow, visibility, wind, waves and tide shape the scene. At night the harbor
-  and the Charles reflect the actual skyline, light by light.
-- **A city that notices things.** A rules engine reads across sources: *"Gale warning until Mon 10:00 PM coincides with 5 fallen-tree
-  reports."* Each note says whether it is observed, a correlation or an inference, and what it rests on.
-- **A record for every building.** Click one of Boston's 116,000 buildings: when it was built, what it is, its size, owner of record,
-  assessed value, landmark status, style and makers from the state's historic inventory, energy use, and any project planned for it.
-  837 of them also open with what Wikipedia says and a picture.
-- **Tours.** Seven National Park Service tours, the Freedom Trail and the Black Heritage Trail among them: the camera goes stop to stop
-  while the rangers' narration plays, with each stop's story and picture beside it.
-- **Ride along.** Pick any bus, train, ferry or plane and ride behind it as it turns; the ground opens when a train goes into a tunnel.
-- **The city in a year.** One slider from 1800 to what is to come. Buildings appear in the year they were built, the atlas of the time
-  lies under them, and one step past today shows what is approved. Press play to watch Mississauga fill in.
-- **The ground in the past.** Lay a historic atlas or an air photograph under today's buildings: 133 atlases from 1798 to 1938 and
-  seven sets of air photographs from the 1990s to 2025, chosen in the time panel for the place in view.
-- **The city to come.** Switch on the 344 buildings that are approved or rising, from the City's own 3D models: approved in blue, under
-  construction in amber, each with its project.
-- **Under the city.** Switch on the shoreline before the land was filled, the lots standing on wood pilings, 800 groundwater wells
-  with their latest readings, road tunnels, the power grid's backbone, and where a 1% flood reaches after 9, 21 and 36 inches of sea level rise.
-- **Breadth.** 182 sources in use, 153 of them live feeds that need no key: transit alerts and elevators, Bluebikes, 311, permits, development, museum nights, home games,
-  buoys, river gauges, whale-listening hydrophones, satellite passes, earthquakes, webcams.
-- **Also:** 48 hours of playback, search, neighborhoods, saved and shareable views, weather and time previews, ambient mode, source health.
+These are the pieces that already work for any new city, plus the local feeds that were checked for this region. None of this is on the map until a city folder exists and the map is baked.
 
-Every item shows its source, its age, and whether it is *observed, estimated, scheduled, historical* or *simulated*.
+- **A first map from worldwide data.** Streets, buildings, trees, lamps, terrain, and the Grand River as inland water, from OpenStreetMap, Overture, and Terrarium elevation. Building heights missing from OpenStreetMap and Overture are estimated, so some towers come out short. There is no harbour; Grand River water is inland water from that bake.
+- **Worldwide live feeds.** Aircraft, ships in the city bounds (there is no harbour, so expect little), Open-Meteo weather at the centre, sky, earthquakes, and iNaturalist. eBird stays dormant without `EBIRD_API_KEY`.
+- **Grand River Transit and ION.** Keyless GTFS-realtime vehicle positions and static GTFS, with no adapter code:
+  - Bus positions: `https://webapps.regionofwaterloo.ca/api/grt-routes/api/vehiclepositions/1` with static zip `https://webapps.regionofwaterloo.ca/api/grt-routes/api/staticfeeds/1`
+  - ION positions: `https://webapps.regionofwaterloo.ca/api/grt-routes/api/vehiclepositions/2` with static zip `https://webapps.regionofwaterloo.ca/api/grt-routes/api/staticfeeds/2`
+  - Do not use the vehicle-positions URL with no `/1` or `/2`; that unsuffixed feed was stale when checked.
+- **GO Transit lines.** The static zip `https://assets.metrolinx.com/raw/upload/Documents/Metrolinx/Open%20Data/GO-GTFS.zip` includes the Kitchener rail line and GO bus corridors. Live GO vehicles need a Metrolinx access key and a city adapter; the engine's `city.json` transit entry cannot carry that key. An unauthenticated vehicle call returned HTTP 401.
+- **Place settings for this region.** Centre 43.4255, −80.4425. First bounds south 43.32, west −80.64, north 43.54, east −80.24. `"units": "metric"`, `"tz": "America/Toronto"`. Airport CYKF, Region of Waterloo International Airport, with `geoidM` −35.9. `new-city` will write Pearson unless the airport block is replaced by hand.
+
+Safe to leave undone for a first city: building records, the year slider, historic maps, tours, Neuron shared bikes until that feed responds, live GO vehicles until a Metrolinx key exists, and a custom building or LiDAR bake. Canadian radar was not verified; the radar layer can stay empty. The US National Weather Service station Boston uses does not cover this region.
+
+Using Grand River Transit data means accepting the Region of Waterloo Open Data Licence. GO GTFS is under the Metrolinx Access and Use Agreement, with the legend “Data used in this product or service is provided with the permission of Metrolinx.” OpenStreetMap attribution has to stay visible. Read Environment Canada terms from a page that currently resolves before publishing a weather layer beyond Open-Meteo.
+
+## What the Boston example still does
+
+`cities/boston/` is the full upstream example: Boston's 3D model, LiDAR, MBTA vehicles, tide, building records, tours, and the other Boston layers. Those counts and feeds belong to Boston. They are not a description of Kitchener, Waterloo, or Cambridge. Seattle (`cities/seattle/`) is the small example of a city built from worldwide data.
 
 ## Run it
 
@@ -59,18 +49,16 @@ Needs Node 22.12 or newer. Node 20.19 and later 20 releases also work.
 ```sh
 git clone https://github.com/MajuSadagopan/living-mississauga && cd living-mississauga
 npm install
-sh tools/get-city.sh     # about 200 MB of baked city, checksum verified
+sh tools/get-city.sh     # Boston example tiles, about 200 MB, checksum verified
 npm run build
 npm start                # http://localhost:8787
 ```
 
 No keys are needed. `npm run dev` gives hot reload on port 5173.
 
-**Rebuild the city yourself** instead of downloading it: `npm run bake`. For this city it fetches OpenStreetMap, Overture, the City's 3D
-scene layer and USGS LiDAR (about 3 GB), and takes about 15 minutes and 10 GB of memory. Needs [uv](https://docs.astral.sh/uv/).
+Until a Kitchener-Waterloo folder exists, those commands run the Boston example. `tools/get-city.sh` fetches Boston's tiles. A Kitchener-Waterloo map has to be baked after the city folder is added; see [docs/NEW_CITY.md](docs/NEW_CITY.md). The worldwide bake needs [uv](https://docs.astral.sh/uv/).
 
-**Deploy it** on a small server with Docker and Cloudflare: [docs/DEPLOY.md](docs/DEPLOY.md). Measured: 400 live viewers use under 7% of one
-core and 120 MB of memory.
+**Deploy it** on a small server with Docker and Cloudflare: [docs/DEPLOY.md](docs/DEPLOY.md). The figures there were measured on the Boston example.
 
 ## How it works
 
@@ -78,29 +66,18 @@ core and 120 MB of memory.
  public sources ──► adapters ──► store ──► one shared stream ──► browser
                        │           ├──► rules ──► observations
                        │           └──► SQLite history
- OSM · 3D model · LiDAR ──► bake ──► 200 MB of compressed tiles ──► browser
+ OSM · 3D model · LiDAR ──► bake ──► compressed tiles ──► browser
 ```
 
-Beside the tiles sit three small layers a city may bake: a record for each building, lines such as an old shoreline or a flood line, and a
-list of maps of earlier years, whose tiles the server relays from their makers.
-
-Three.js with hand-written shaders, one Node process, SQLite, server-sent events. No map library, no UI framework, no external
-services. Each source is one small file; adding one needs no core changes. Everything about Boston is in `cities/boston/`. Details: [ARCHITECTURE.md](ARCHITECTURE.md),
-[writing an adapter](docs/ADAPTERS.md).
+Three.js with hand-written shaders, one Node process, SQLite, server-sent events. No map library, no UI framework, no external services. Each source is one small file; adding one needs no core changes. Everything about the Boston example is in `cities/boston/`. Details: [ARCHITECTURE.md](ARCHITECTURE.md), [writing an adapter](docs/ADAPTERS.md).
 
 ## Data
 
-447 sources were investigated and recorded, including the ones that did not work out: [DATA_SOURCES.md](cities/boston/DATA_SOURCES.md). The main ones are the
-City of Boston, MBTA, OpenStreetMap, Overture, USGS, NOAA and the National Weather Service, adsb.fi and adsb.lol, Open-Meteo,
-Open Waters AIS, Bluebikes, Cambridge and Somerville, iNaturalist and WHOI, and for the records, old maps and what lies under the city: Boston's
-assessor, MassGIS, the Massachusetts Historical Commission, the Boston Groundwater Trust and the Leventhal Map & Education Center. Licenses and attribution: [DATA_LICENSES.md](DATA_LICENSES.md).
+This project has no Kitchener-Waterloo city registry yet. The Boston example's investigated sources are in [cities/boston/DATA_SOURCES.md](cities/boston/DATA_SOURCES.md). Licenses and attribution for that example, and the terms already checked for Grand River Transit and GO Transit, are in [DATA_LICENSES.md](DATA_LICENSES.md).
 
-Free keys add more. Copy `.env.example` to `.env`: a National Park Service key for park events, MassDOT for work zones, TomTom for road
-speeds, and an MBTA key for a higher request limit. The work zone and road speed adapters are written but have not yet run against their live services.
+The default aircraft feed is for personal, non-commercial use. A public deployment needs permission or `AIRCRAFT_PROVIDER=adsb.lol`.
 
-Privacy by design: no 311 text or photos, crime and fire records only as day-old aggregates, and no military, police, medical or
-privacy-flagged aircraft. Building records
-show what the City's assessor publishes, the owner of record and assessed value included, but not the owner's mailing address.
+Privacy by design: nothing about a named person, and no military, police, medical or privacy-flagged aircraft.
 
 ## Other cities
 
@@ -142,42 +119,31 @@ Two things I ask:
   [world.pja.fyi](https://world.pja.fyi). You can show your own name and link there.
 
 Write your own words too. Your city's title, description and link preview come from `cities/<id>/city.json`, with your name (`by`)
-and an email signup if you want one (`newsletter`). This README is for Mississauga: the counts here are checked against the current
-city registry and will not be right for another place.
+and an email signup if you want one (`newsletter`). This README is for the Kitchener-Waterloo area. Boston's counts belong to the Boston example and will not be right for another place.
 
 ## Using it
 
 Drag to pan, right-drag to turn and tilt, scroll to zoom. On touch, pinch and twist. Click anything; double-click a vehicle to ride along.
 `/` search · `L` layers · `P` places · `T` time and playback · `U` underground · `M` ambient · `H` hide interface · `?` about
 
-Click a building for its record, and a vehicle to follow it or ride along. Tours are in the places panel (`P`). The layers panel has a group, Under the city, that is off until you switch it on. The time panel has
-a slider, The city in a year; a chooser, The ground in the past, listing the old maps that cover the place in view; and a switch,
-The city to come.
+Click a building for its record, and a vehicle to follow it or ride along. Tours, the year slider, and the other Boston layers appear only when that city has baked them.
 
 ## Known limits
 
+- A Kitchener-Waterloo city folder is not in this tree yet. Until `CITY` names that folder, the app is the Boston example.
 - An alpha. Tuned on a desktop GPU and tried in Chrome on Linux and Windows and on a phone. Safari, Firefox and integrated graphics
   get lighter settings but little real testing. Settings shows which GPU and quality tier are in use. On a laptop with two GPUs, make sure the browser uses the fast one.
-- Street cars, lit windows and some lamps are simulated. Tree species and small roofs outside Boston are stylized.
-- MBTA vehicles run 5 to 20 seconds behind, by design. Flight routes come from community schedules and can be wrong.
-- Outside Boston and Cambridge, heights date from 2013–14 LiDAR.
-- Building records are Boston's only so far, and are kept by lot: a garage shows its house's record. Years before 1940 are often the
-  assessor's round guess, shown as "c. 1900".
-- In a past year, a building shows from the year the assessor gives its lot, which for old buildings is often a round guess and
-  sometimes the year of a rebuilding. Buildings with no recorded year, and everything outside Boston, always show. Streets, trees and
-  traffic are today's, and an old map stays bright at night.
-- Buildings to come stand among today's, including any they will replace, and cast no shadows.
-- The lines under the city are thin and cannot be clicked yet. Water mains, sewers, gas mains and local power lines are absent because
-  nobody publishes them.
-- Ships are heard by volunteer receivers on shore, so coverage of the harbor varies and a vessel can drop out for a while.
-- No road speeds or work zones without keys, and no power outages for Boston without a better source.
+- Street cars, lit windows and some lamps are simulated.
+- The worldwide bake estimates building heights that OpenStreetMap and Overture do not record.
+- Weather alerts, tide predictions, and river gauges are still inside Boston's folder, written for the United States.
+- Ships are heard by volunteer receivers on shore. This region has no harbour.
+- Default units are US. Canada needs `"units": "metric"`.
 
-More in [ROADMAP.md](ROADMAP.md).
+More on the engine in [ROADMAP.md](ROADMAP.md).
 
 ## Development
 
-[CONTRIBUTING.md](CONTRIBUTING.md) says what to send and how. `npm test` · `npm run typecheck` · `npm run probe -- '^mbta' 20` runs adapters against the real feeds · `npm run registry` rewrites the
-source report from a running server · `tools/dev/` has screenshot, load, soak and film tools (Chromium via `npx playwright install chromium`).
+[CONTRIBUTING.md](CONTRIBUTING.md) says what to send and how. `npm test` · `npm run typecheck` · `npm run probe -- '^transit-' 20` runs adapters against the real feeds · `npm run registry` rewrites the source report from a running server · `tools/dev/` has screenshot, load, soak and film tools (Chromium via `npx playwright install chromium`).
 
-Code is [MIT](LICENSE). Data keeps its own licenses. Not affiliated with or endorsed by the MBTA, the City of Boston or any data provider.
+Code is [MIT](LICENSE). Data keeps its own licenses. Not affiliated with or endorsed by the Regional Municipality of Waterloo, Grand River Transit, Metrolinx, GO Transit, the MBTA, the City of Boston or any data provider.
 Not for navigation or safety decisions.

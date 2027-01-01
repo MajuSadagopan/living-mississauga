@@ -1,11 +1,45 @@
 # Data licenses and attribution
 
-The MIT license covers the code in this repository. It does not cover data. Every source keeps its own terms; the full record for each
-is in `cities/boston/registry/*.json` and summarized in [DATA_SOURCES.md](cities/boston/DATA_SOURCES.md).
+This project is for the Kitchener-Waterloo area: Kitchener, Waterloo, and Cambridge. A city folder for that region is not
+in this tree yet, so the baked-city and live-feed sections below still describe the Boston example. Those Boston terms
+are not Kitchener-Waterloo's.
+
+The MIT license covers the code in this repository. It does not cover data. Every source keeps its own terms.
+
+## Kitchener-Waterloo, checked so far
+
+These terms were read for the feeds this project would use. They are not yet attached to a city registry here.
+
+- OpenStreetMap and Overture: the worldwide bake's tiles include both, so the tile package is offered under the
+  [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Keep © OpenStreetMap contributors and
+  Overture Maps Foundation attribution with it.
+- Grand River Transit and ION: using the data means accepting the Region of Waterloo Open Data Licence
+  ([open data page](https://www.regionofwaterloo.ca/government-and-council/transparency-and-accountability/open-data/)).
+  Use, including commercial use, is allowed. Do not present the data as endorsed by the Region. The page heading says
+  version 2.0, and a later paragraph says version 1.0. Credit is optional: "Contains information provided by the Regional
+  Municipality of Waterloo under licence."
+- GO Transit static GTFS: [Access and Use Agreement](https://www.gotransit.com/en/partner-with-us/software-developers).
+  Required legend: "Data used in this product or service is provided with the permission of Metrolinx." Metrolinx
+  trademarks are not licensed. Live GO vehicles need a free Metrolinx access key.
+- Open-Meteo: CC BY 4.0; the free tier is non-commercial. This is the engine default weather feed.
+- adsb.fi aircraft: personal, non-commercial use, with citation and link. `AIRCRAFT_PROVIDER=adsb.lol` switches to ODbL data.
+- Environment Canada: the Open Government Licence – Canada was opened at
+  [https://open.canada.ca/en/open-government-licence-canada](https://open.canada.ca/en/open-government-licence-canada).
+  Environment Canada's own licence page named by `https://dd.weather.gc.ca/doc/LICENCE_GENERAL.txt` returned HTTP 404 at
+  `https://eccc-msc.github.io/open-data/licence/readme_en/`. Read the ECCC terms from a page that currently resolves
+  before publishing a weather layer.
+
+The Neuron GBFS feed linked from the GRT open-data page did not return usable data when checked, so its terms are not
+listed here.
+
+## Boston example
+
+The Boston example's full record for each source is in `cities/boston/registry/*.json` and summarized in
+[cities/boston/DATA_SOURCES.md](cities/boston/DATA_SOURCES.md).
 
 ## The baked city
 
-The downloadable city tiles combine several datasets. Because they include OpenStreetMap and Overture data, **the tile package is
+These downloadable tiles are the Boston example. They combine several datasets. Because they include OpenStreetMap and Overture data, **the tile package is
 offered under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/)**. Keep this attribution with it:
 
 - © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) (ODbL): streets, rail, land use, inland water, places
@@ -79,5 +113,6 @@ Included because they are openly published and this is a small non-commercial ex
 Sources whose terms or access controls rule this use out are recorded as `restricted` in the registry and are not contacted. Adapters for
 Amtrak, MLB and NHL exist but stay off until an operator confirms permission.
 
-Living Boston is an independent experiment, not affiliated with or endorsed by the MBTA, the City of Boston or any data provider.
-Names and marks belong to their owners.
+This project is an independent experiment, not affiliated with or endorsed by the Regional Municipality of Waterloo,
+Grand River Transit, Metrolinx, GO Transit, the MBTA, the City of Boston or any data provider.
+Names and marks belong to their owners. Living Boston remains the upstream project this fork is built on.

@@ -1,5 +1,9 @@
 # Architecture
 
+This project is for the Kitchener-Waterloo area: Kitchener, Waterloo, and Cambridge. A city folder for that region is not
+in this tree yet. The engine names no place. The bake, overlays, records, tours, years, and future layers described below
+are the Boston example in `cities/boston/`, not a Kitchener-Waterloo bake.
+
 ```
  public sources ──► adapters ──► store ──► SSE (1 Hz deltas) ──► browser
                        │           ├──► intelligence rules ──► observations
